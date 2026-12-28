@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17251c">
+<meta name="description" content="Découvrez le menu digital de Les Jasmins Coffee Lounge : boissons chaudes, boissons fraîches, jus, petit déjeuner et douceurs.">
+<meta property="og:title" content="Les Jasmins Coffee Lounge — Menu">
+<meta property="og:description" content="Découvrez notre menu digital interactif.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/les-jasmins-cafe.webp">
+<title>Les Jasmins · Coffee Lounge Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#26352a;--green:#244b36;--green2:#52785a;--pink:#d85b91;--rose:#f4dbe5;--gold:#b89452;--paper:#fffaf0;--paper2:#f8efdf;--muted:#887d6c}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:#11150f;color:#fff;font-family:Montserrat,Arial,sans-serif}
+  body{padding:clamp(12px,3vw,34px);background:radial-gradient(ellipse at 50% 5%,#3b2932 0,#1c211a 48%,#0d100d 100%)}
+  button{font:inherit}
+  #lesjasmin-menu{width:min(1120px,100%);margin:auto;position:relative}
+  #lesjasmin-menu .topline{text-align:center;margin:0 0 18px}
+  #lesjasmin-menu .topline .eyebrow{font-size:10px;letter-spacing:5px;color:#d8c08e;text-transform:uppercase}
+  #lesjasmin-menu .topline h1{font:700 clamp(34px,6vw,54px) 'Dancing Script',cursive;color:#ffd8e9;text-shadow:0 0 15px #e66aa2,0 0 35px #d64e8a;margin:3px 0 0}
+  #lesjasmin-menu .topline p{margin:2px 0;color:#e6d8c1;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+  #lesjasmin-menu .stage{perspective:2200px;display:flex;justify-content:center;align-items:center;padding:8px 0 14px;touch-action:pan-y; -webkit-user-select:none;user-select:none}
+  #lesjasmin-menu .book{width:100%;max-width:1000px;position:relative;min-height:590px;transform-style:preserve-3d;filter:drop-shadow(0 28px 30px #0009)}
+  #lesjasmin-menu .spread{display:grid;grid-template-columns:1fr 1fr;min-height:590px;border-radius:18px;overflow:hidden;position:relative;background:#e8d9bd;box-shadow:0 0 0 1px #b8945266,0 0 0 8px #1b2d20,0 0 0 10px #b8945244}
+  #lesjasmin-menu .book:not(.is-open) .spread{visibility:hidden}
+  #lesjasmin-menu .book.is-open .spread{visibility:visible}
+  #lesjasmin-menu .cover.is-hidden{visibility:hidden;pointer-events:none}
+  #lesjasmin-menu .spread:after{content:"";position:absolute;z-index:5;top:0;bottom:0;left:50%;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,#5c4934aa,#fff9e9 45%,#9b8061aa);opacity:.55;pointer-events:none}
+  #lesjasmin-menu .leaf{position:relative;overflow:hidden;min-width:0;color:var(--ink);padding:clamp(22px,4vw,46px);background:radial-gradient(circle at 12% 12%,#fff 0,transparent 34%),linear-gradient(135deg,var(--paper),var(--paper2));}
+  #lesjasmin-menu .leaf.left{border-right:1px solid #cdbb99}
+  #lesjasmin-menu .leaf:before{content:"";position:absolute;inset:12px;border:1px solid #c9ad75;border-radius:5px;pointer-events:none;opacity:.8}
+  #lesjasmin-menu .leaf:after{content:"✿";position:absolute;right:17px;bottom:-25px;font-size:145px;color:#e8cbd4;opacity:.25;transform:rotate(-18deg);pointer-events:none}
+  #lesjasmin-menu .leaf-inner{position:relative;z-index:2;min-height:500px;display:flex;flex-direction:column}
+  #lesjasmin-menu .leaf-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9c59d;padding-bottom:10px;margin-bottom:19px}
+  #lesjasmin-menu .mini-brand{font:700 24px 'Dancing Script',cursive;color:#bd4f80}
+  #lesjasmin-menu .leaf-index{font-size:9px;letter-spacing:2px;color:#a18a65}
+  #lesjasmin-menu .category-kicker{text-align:center;color:#a37e43;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin:3px 0 7px}
+  #lesjasmin-menu .category-title{text-align:center;font:600 clamp(27px,3.3vw,39px) 'Cormorant Garamond',serif;line-height:1.02;color:#28543a;margin:0}
+  #lesjasmin-menu .category-ar{text-align:center;font-size:12px;color:#b35c80;margin:7px 0 0;direction:rtl}
+  #lesjasmin-menu .intro{font:italic 14px/1.55 'Cormorant Garamond',serif;text-align:center;color:#786b5b;max-width:390px;margin:13px auto 20px}
+  #lesjasmin-menu .menu-items{display:grid;gap:11px;margin-top:3px}
+  #lesjasmin-menu .dish{display:grid;grid-template-columns:43px minmax(0,1fr) auto;gap:11px;align-items:center;padding:8px 0;border-bottom:1px dashed #d8c9ae}
+  #lesjasmin-menu .dish-icon{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f9e6ed,#fff);box-shadow:inset 0 0 0 1px #e7c6d3;color:#a74c76;font-size:21px}
+  #lesjasmin-menu .dish-name{font:600 19px 'Cormorant Garamond',serif;color:#334637;line-height:1.05}
+  #lesjasmin-menu .dish-desc{font:10px/1.4 Montserrat,sans-serif;color:#8c8172;margin-top:4px}
+  #lesjasmin-menu .dish-price{font:700 13px Montserrat,sans-serif;color:#a14b70;white-space:nowrap}
+  #lesjasmin-menu .dish-price small{font-size:9px;color:#8b7b65}
+  #lesjasmin-menu .leaf-foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;color:#a38c68;font-size:9px;letter-spacing:1.5px}
+  #lesjasmin-menu .sprig{position:absolute;pointer-events:none;color:#54805b;opacity:.25;font-size:55px}
+  #lesjasmin-menu .sprig.a{top:20px;right:23px;transform:rotate(25deg)}
+  #lesjasmin-menu .sprig.b{bottom:15px;left:20px;transform:rotate(-30deg)}
+  #lesjasmin-menu .cover{position:absolute;inset:0;z-index:10;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.2,.72,.18,1);cursor:pointer}
+  #lesjasmin-menu .cover.open{transform:rotateY(-180deg);pointer-events:none}
+  #lesjasmin-menu .cover-front,#lesjasmin-menu .cover-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:17px;overflow:hidden}
+  #lesjasmin-menu .cover-front{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:linear-gradient(130deg,#13271cdd,#142017d9),url('assets/les-jasmins-cafe.webp') center/cover,#183222;border:2px solid #c6a15e;box-shadow:inset 0 0 0 9px #183222,inset 0 0 0 11px #b89452}
+  #lesjasmin-menu .cover-front:before{content:"";position:absolute;inset:20px;border:1px solid #c7a76c;border-radius:9px;opacity:.8}
+  #lesjasmin-menu .cover-front:after{content:"✿";position:absolute;top:20px;right:7%;font-size:90px;color:#fff2e5;text-shadow:0 0 15px #f5c8db}
+  #lesjasmin-menu .cover-mark{font-size:68px;color:#f3d5e2;text-shadow:0 0 20px #ec6ca8;margin-bottom:10px}
+  #lesjasmin-menu .cover-title{font:700 clamp(48px,9vw,88px) 'Dancing Script',cursive;color:#ffe2f0;text-shadow:0 0 12px #f06da8,0 0 32px #d94e8d;margin:0}
+  #lesjasmin-menu .cover-sub{font-size:13px;letter-spacing:5px;color:#f1dfc3;text-transform:uppercase;margin-top:10px}
+  #lesjasmin-menu .cover-rule{width:110px;height:2px;background:#c8a465;margin:25px 0;box-shadow:0 0 12px #d9b779}
+  #lesjasmin-menu .cover-tag{font:italic 22px 'Cormorant Garamond',serif;color:#f3dfc4;max-width:420px}
+  #lesjasmin-menu .open-hint{margin-top:48px;color:#ffb9d5;font-size:11px;letter-spacing:3px;animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.48;transform:translateY(-3px)}}
+  #lesjasmin-menu .cover-back{transform:rotateY(180deg);background:linear-gradient(135deg,#fdf7e9,#f0e1c9);border:2px solid #c6a15e}
+  #lesjasmin-menu .cover-back:after{content:"LES JASMINS  ✿";position:absolute;inset:20px;border:1px solid #c6a15e;color:#a9824c;display:grid;place-items:center;font:italic 30px 'Cormorant Garamond',serif;letter-spacing:4px}
+  #lesjasmin-menu .controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:22px auto 0}
+  #lesjasmin-menu .btn{border:1px solid #c5a56d;background:#1c3023;color:#fff2df;border-radius:30px;padding:13px 22px;min-height:46px;font-size:11px;letter-spacing:1px;cursor:pointer;transition:.2s;box-shadow:0 5px 15px #0004}
+  #lesjasmin-menu .btn:hover:not(:disabled){background:#31583c;transform:translateY(-2px)}
+  #lesjasmin-menu .btn.primary{background:linear-gradient(135deg,#d96c9c,#a94270);border-color:#f4b6d0}
+  #lesjasmin-menu .btn:disabled{opacity:.35;cursor:not-allowed}
+  #lesjasmin-menu .counter{min-width:86px;text-align:center;color:#e4d1ac;font:12px 'Cormorant Garamond',serif;letter-spacing:2px}
+  #lesjasmin-menu .tip{text-align:center;color:#d0c1a6;font-size:10px;letter-spacing:1px;margin:13px 0 0}
+  #lesjasmin-menu .tip strong{color:#f0b6cf}
+  #lesjasmin-menu .bottom-note{text-align:center;color:#a99a7d;font-size:9px;letter-spacing:2px;margin-top:22px}
+  @media(max-width:700px){
+    body{padding:12px 9px 22px}
+    #lesjasmin-menu .topline{margin-bottom:10px}
+    #lesjasmin-menu .book{min-height:570px}
+    #lesjasmin-menu .spread{display:block;min-height:570px;border-radius:13px}
+    #lesjasmin-menu .spread:after{display:none}
+    #lesjasmin-menu .leaf{display:none;min-height:570px;padding:24px 22px}
+    #lesjasmin-menu .leaf.active{display:block;animation:pageIn .38s ease both}
+    #lesjasmin-menu .leaf-inner{min-height:518px}
+    #lesjasmin-menu .dish{grid-template-columns:40px minmax(0,1fr) auto;gap:9px;padding:9px 0}
+    #lesjasmin-menu .dish-name{font-size:19px}
+    #lesjasmin-menu .dish-desc{font-size:9px}
+    #lesjasmin-menu .cover-front{border-radius:13px}
+    #lesjasmin-menu .cover-title{font-size:clamp(48px,13vw,72px)}
+    #lesjasmin-menu .controls{gap:7px;margin-top:15px}
+    #lesjasmin-menu .btn{padding:12px 14px;font-size:10px}
+  }
+  @keyframes pageIn{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+  @media(prefers-reduced-motion:reduce){#lesjasmin-menu *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lesjasmin-menu">
+  <header class="topline"><div class="eyebrow">Bienvenue chez</div><h1>Les Jasmins</h1><p>Coffee Lounge · Digital Menu</p></header>
+  <main class="stage" id="lj-stage" aria-label="Livre du menu interactif">
+    <div class="book" id="lj-book">
+      <div class="spread" id="lj-spread">
+        <section class="leaf left" id="lj-left"></section>
+        <section class="leaf right" id="lj-right"></section>
+      </div>
+      <div class="cover" id="lj-cover">
+        <div class="cover-front"><div class="cover-mark">✿</div><h2 class="cover-title">Les Jasmins</h2><div class="cover-sub">Coffee Lounge</div><div class="cover-rule"></div><div class="cover-tag">Un moment de douceur,<br>une expérience à savourer.</div><div class="open-hint">✦ TOUCH TO OPEN ✦</div></div>
+        <div class="cover-back"></div>
+      </div>
+    </div>
+  </main>
+  <nav class="controls" aria-label="Navigation du menu">
+    <button class="btn" id="lj-prev" type="button" disabled>← Précédent</button>
+    <span class="counter" id="lj-counter">COUVERTURE</span>
+    <button class="btn primary" id="lj-next" type="button">Ouvrir le menu →</button>
+    <button class="btn" id="lj-close" type="button" hidden>Fermer le livre</button>
+  </nav>
+  <p class="tip">Sur téléphone : <strong>glissez</strong> à gauche ou à droite pour tourner les pages · Touch / Swipe</p>
+  <footer class="bottom-note">LES JASMINS · COFFEE LOUNGE · MERCI POUR VOTRE VISITE</footer>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('lesjasmin-menu');
+  if(!root) return;
+  const book=root.querySelector('#lj-book');
+  const left=root.querySelector('#lj-left'),right=root.querySelector('#lj-right');
+  const cover=root.querySelector('#lj-cover'),prev=root.querySelector('#lj-prev'),next=root.querySelector('#lj-next'),close=root.querySelector('#lj-close'),counter=root.querySelector('#lj-counter');
+  // Prices shown in the supplied photo are preserved; other prices are editable examples.
+  const pages=[
+    {title:'Boissons Chaudes',ar:'مشروبات ساخنة',kicker:'Chaleur & douceur',intro:'Laissez-vous envelopper par le parfum du café fraîchement préparé et la douceur d’une pause réconfortante.',items:[['☕','Espresso','Court, intense et généreusement parfumé.','4.500'],['☕','Cappuccino','Un espresso délicat sous une mousse de lait onctueuse.','6.500'],['🌿','Thé à la Menthe','La fraîcheur de la menthe dans une tasse chaleureuse.','5.000'],['☕','Café Crème','Un café doux, rond et délicieusement crémeux.','5.500']]},
+    {title:'Boissons Fraîches',ar:'مشروبات باردة',kicker:'Fraîcheur & plaisir',intro:'Des boissons glacées, colorées et pleines de fraîcheur pour accompagner vos plus beaux moments.',items:[['🧊','Iced Latte','Espresso, lait frais et glaçons pour une pause légère.','8.500'],['🍃','Mojito','Menthe fraîche, citron et fraîcheur pétillante.','9.000'],['🍋','Citronnade','Un équilibre acidulé, frais et désaltérant.','5.500'],['🥤','Milkshake','Une texture généreuse et gourmande.','10.500']]},
+    {title:'Jus Frais',ar:'عصائر طبيعية',kicker:'La nature dans votre verre',intro:'Préparés avec soin, nos jus mettent les fruits à l’honneur : fraîcheur, couleur et saveur à chaque gorgée.',items:[['🍊','Jus d’Orange','Pressé et servi bien frais.','7.000'],['🍓','Jus de Fraise','Une douceur fruitée et parfumée.','8.000'],['🥑','Jus d’Avocat','Onctueux, généreux et gourmand.','9.000'],['🍹','Cocktail de Fruits','Un mélange fruité plein de vitalité.','9.500']]},
+    {title:'Petit Déjeuner',ar:'فطور الصباح',kicker:'Commencez en beauté',intro:'Prenez le temps de savourer un réveil gourmand, entre douceurs du four et boissons préparées à la minute.',items:[['🥐','Croissant','Feuilletage doré et délicatement beurré.','3.500'],['🍫','Pain au Chocolat','Un cœur fondant dans une pâte légère.','4.000'],['🍳','Omelette','Préparée à la demande, simple et savoureuse.','7.000'],['🍯','Formule Petit Déjeuner','Une sélection gourmande pour bien commencer.','12.000']]},
+    {title:'Desserts & Crêpes',ar:'حلويات وكريب',kicker:'Une touche de gourmandise',intro:'Pour les amoureux du sucré : des textures fondantes, des parfums délicats et des instants à partager.',items:[['🍫','Crêpe Chocolat','Une crêpe fine nappée de chocolat gourmand.','9.500'],['🧇','Gaufre','Dorée à l’extérieur, tendre à l’intérieur.','10.000'],['🍰','Cheesecake','Une crème veloutée sur une base biscuitée.','11.000'],['🍮','Fondant au Chocolat','Un cœur chocolaté intensément fondant.','12.000']]},
+    {title:'Lounge Specials',ar:'اختيارات الجاسمين',kicker:'L’expérience signature',intro:'Nos petits plaisirs pour prolonger le moment. Installez-vous, détendez-vous et profitez de l’ambiance Jasmins.',items:[['🍹','Signature Jasmins','La création maison à découvrir absolument.','12.000'],['🌬️','Chicha','Un moment lounge, à savourer tranquillement.','10.000'],['🥤','Soda','Une boisson fraîche et pétillante.','3.500'],['🍓','Dessert du Moment','Demandez à notre équipe la douceur du jour.','8.000']]}
+  ];
+
+  // Desktop: two pages side by side. Phone: one readable page at a time.
+  // spreadIndex -1 means the book is closed; the cover is not a third page.
+  let spreadIndex=-1;
+  let busy=false;
+  let pointerStart=null;
+  let wasMobile=window.matchMedia('(max-width:700px)').matches;
+  const isMobile=()=>window.matchMedia('(max-width:700px)').matches;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function makePage(data,index){
+    if(!data) return `<div class="leaf-inner" aria-hidden="true"></div>`;
+    const rows=data.items.map(item=>`<div class="dish"><div class="dish-icon" aria-hidden="true">${item[0]}</div><div><div class="dish-name">${esc(item[1])}</div><div class="dish-desc">${esc(item[2])}</div></div><div class="dish-price">${esc(item[3])} <small>DT</small></div></div>`).join('');
+    return `<div class="leaf-inner"><div class="leaf-head"><span class="mini-brand">Les Jasmins ✿</span><span class="leaf-index">MENU · 0${index+1}</span></div><div class="category-kicker">${esc(data.kicker)}</div><h2 class="category-title">${esc(data.title)}</h2><div class="category-ar">${esc(data.ar)}</div><p class="intro">${esc(data.intro)}</p><div class="menu-items">${rows}</div><div class="leaf-foot"><span>COFFEE LOUNGE</span><span>${index+1} / ${pages.length}</span></div></div><span class="sprig a">✿</span><span class="sprig b">❧</span>`;
+  }
+
+  function paint(){
+    const mobile=isMobile();
+    if(spreadIndex<0){
+      left.innerHTML='';
+      right.innerHTML='';
+    } else if(mobile){
+      const index=spreadIndex;
+      left.innerHTML='';
+      right.innerHTML=makePage(pages[index],index);
+    } else {
+      const first=spreadIndex*2;
+      left.innerHTML=makePage(pages[first],first);
+      right.innerHTML=makePage(pages[first+1],first+1);
+    }
+
+    left.style.display=mobile?'none':'block';
+    right.style.display='block';
+    book.classList.toggle('is-open',spreadIndex>=0);
+
+    const totalSteps=mobile?pages.length:Math.ceil(pages.length/2);
+    const currentPage=mobile?spreadIndex+1:spreadIndex*2+1;
+    const lastPage=mobile?currentPage:Math.min(currentPage+1,pages.length);
+    counter.textContent=spreadIndex<0?'COUVERTURE':`${currentPage}–${lastPage} / ${pages.length}`;
+    prev.disabled=spreadIndex<0;
+    next.disabled=spreadIndex>=totalSteps-1;
+    next.textContent=spreadIndex<0?'Ouvrir le menu →':(next.disabled?'Fin du menu':'Page suivante →');
+    close.hidden=spreadIndex<0;
+  }
+
+  function openBook(){
+    if(spreadIndex>=0||busy) return;
+    busy=true;
+    spreadIndex=0;
+    cover.classList.remove('is-hidden');
+    book.classList.add('is-open');
+    paint();
+    cover.classList.add('open');
+    // Once the cover has swung away, remove it completely: only the two menu pages remain.
+    const finish=()=>{
+      cover.classList.add('is-hidden');
+      busy=false;
+      cover.removeEventListener('transitionend',onOpenEnd);
+    };
+    const onOpenEnd=e=>{if(e.propertyName==='transform') finish();};
+    cover.addEventListener('transitionend',onOpenEnd);
+    setTimeout(()=>{if(busy)finish();},1450);
+  }
+
+  function turn(direction){
+    if(busy) return;
+    if(spreadIndex<0){if(direction>0)openBook();return;}
+    if(direction<0&&spreadIndex===0){closeBook();return;}
+    const max=(isMobile()?pages.length:Math.ceil(pages.length/2))-1;
+    const target=spreadIndex+direction;
+    if(target<0||target>max)return;
+    busy=true;
+    spreadIndex=target;
+    paint();
+    // brief page-turn feedback; the content is replaced only within the two-page spread
+    const active=isMobile()?right:(direction>0?right:left);
+    active.style.animation='pageIn .38s ease both';
+    setTimeout(()=>{active.style.animation='';busy=false;},390);
+  }
+
+  function closeBook(){
+    if(busy||spreadIndex<0)return;
+    busy=true;
+    spreadIndex=-1;
+    book.classList.remove('is-open');
+    cover.classList.remove('is-hidden');
+    cover.classList.remove('open');
+    paint();
+    setTimeout(()=>{busy=false;},1400);
+  }
+
+  next.addEventListener('click',()=>turn(1));
+  prev.addEventListener('click',()=>turn(-1));
+  close.addEventListener('click',closeBook);
+  cover.addEventListener('click',openBook);
+
+  // Pointer Events cover modern Android/iPhone touch, stylus and mouse with one path.
+  const stage=root.querySelector('#lj-stage');
+  stage.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+  },{passive:true});
+  stage.addEventListener('pointerup',e=>{
+    if(!pointerStart||pointerStart.id!==e.pointerId)return;
+    const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;
+    pointerStart=null;
+    if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.15){
+      e.preventDefault();
+      turn(dx<0?1:-1);
+    }
+  });
+  stage.addEventListener('pointercancel',()=>{pointerStart=null;},{passive:true});
+
+  // Tapping the left/right half also turns pages on touchscreens and desktops.
+  stage.addEventListener('click',e=>{
+    if(e.target.closest('button')||e.target.closest('.cover'))return;
+    if(spreadIndex<0)return;
+    const rect=stage.getBoundingClientRect();
+    const x=e.clientX-rect.left;
+    if(x>rect.width*.55)turn(1);
+    else if(x<rect.width*.45)turn(-1);
+  });
+
+  window.addEventListener('resize',()=>{
+    const now=isMobile();
+    if(now!==wasMobile){
+      wasMobile=now;
+      // Keep the current reading position sensible when switching screen sizes.
+      if(spreadIndex>=0&&!now) spreadIndex=Math.floor(spreadIndex/2);
+      paint();
+    }
+  },{passive:true});
+
+  paint();
+})();
+</script>
+</body>
+</html>
